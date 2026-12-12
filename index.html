@@ -37,6 +37,17 @@ body {
     box-shadow: 0 0 35px #ff000020;
 }
 
+.dev-banner {
+    background: #eab308;
+    color: black;
+    padding: 12px;
+    text-align: center;
+    font-size: 10px;
+    line-height: 2;
+    margin-bottom: 25px;
+    border-radius: 4px;
+}
+
 h1 {
     font-size: clamp(14px, 4vw, 24px);
     line-height: 1.8;
@@ -124,6 +135,15 @@ a:hover {
 
 #status {
     margin-top: 15px;
+    color: #eab308;
+}
+
+#status.success {
+    color: #ba9999;
+}
+
+#status.error {
+    color: #ff7777;
 }
 
 .music-section {
@@ -183,11 +203,12 @@ a:hover {
 </head>
 
 <body>
-    
-    <div style="background:#eab308;color:black;padding:12px;text-align:center;font-size:10px;line-height:2;margin-bottom:25px;border-radius:4px;">
+
+<div class="container">
+
+    <div class="dev-banner">
         V3 DEVELOPMENT LAB - TEST BUILD
     </div>
-<div class="container">
 
     <h1>2.0GiveUpCycle</h1>
 
@@ -196,7 +217,7 @@ a:hover {
     </div>
 
     <div class="counter" id="losses">
-        14,241
+        --,---
     </div>
 
     <div class="label">
@@ -208,12 +229,12 @@ a:hover {
     </div>
 
     <div class="progress-info">
-        <span id="percentage">71.21%</span>
+        <span id="percentage">--.--%</span>
         <span>20,000 GOAL</span>
     </div>
 
     <div class="remaining" id="remaining">
-        5,759
+        -,---
     </div>
 
     <div class="label">
@@ -232,7 +253,7 @@ a:hover {
             VIEW ROYALEAPI PROFILE
         </a>
 
-        <div id="status">
+        <div id="status" role="status">
             CONNECTING TO LIVE STATISTICS...
         </div>
 
@@ -267,13 +288,69 @@ a:hover {
 
 <script>
 
+// WEBSITE CONFIGURATION
+
 const goal = 20000;
-let losses = 14241;
+
+const refreshInterval = 300000;
+
+const cacheKey = "giveupcycle-v3-stats";
 
 const apiURL =
     "https://giveupcycle-api.zombieiscool398.workers.dev";
 
+let losses = null;
+let lastUpdated = null;
+let fetching = false;
+
+
+// VALIDATE STATISTICS
+
+function validStats(data) {
+
+    return data &&
+        Number.isInteger(data.losses) &&
+        data.losses >= 0;
+
+}
+
+
+// UPDATE STATUS MESSAGE
+
+function setStatus(message, type = "") {
+
+    const status = document.getElementById("status");
+
+    status.textContent = message;
+    status.className = type;
+
+}
+
+
+// FORMAT LAST UPDATE
+
+function formatDate(value) {
+
+    if (value == null) {
+        return "UNKNOWN";
+    }
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? "UNKNOWN"
+        : date.toLocaleString();
+
+}
+
+
+// UPDATE WEBSITE COUNTER
+
 function updateCounter() {
+
+    if (losses === null) {
+        return;
+    }
 
     const percentage = (losses / goal) * 100;
 
@@ -291,12 +368,102 @@ function updateCounter() {
 
 }
 
+
+// LOAD PREVIOUSLY SAVED STATISTICS
+
+function loadCache() {
+
+    try {
+
+        const saved = localStorage.getItem(cacheKey);
+
+        if (!saved) {
+            return;
+        }
+
+        const data = JSON.parse(saved);
+
+        if (!validStats(data)) {
+            return;
+        }
+
+        losses = data.losses;
+        lastUpdated = data.updated ?? null;
+
+        updateCounter();
+
+        setStatus(
+            "SAVED STATISTICS - REFRESHING..."
+        );
+
+    } catch (error) {
+
+        console.warn("Unable to load saved statistics.");
+
+    }
+
+}
+
+
+// SAVE SUCCESSFUL STATISTICS
+
+function saveCache() {
+
+    try {
+
+        localStorage.setItem(
+            cacheKey,
+            JSON.stringify({
+                losses: losses,
+                updated: lastUpdated
+            })
+        );
+
+    } catch (error) {
+
+        console.warn("Unable to save statistics.");
+
+    }
+
+}
+
+
+// FETCH LIVE STATISTICS
+
 async function fetchStats() {
+
+    if (fetching) {
+        return;
+    }
+
+    fetching = true;
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(
+        () => controller.abort(),
+        10000
+    );
+
+    if (losses === null) {
+
+        setStatus(
+            "CONNECTING TO LIVE STATISTICS..."
+        );
+
+    } else {
+
+        setStatus(
+            "REFRESHING STATISTICS..."
+        );
+
+    }
 
     try {
 
         const response = await fetch(apiURL, {
-            cache: "no-store"
+            cache: "no-store",
+            signal: controller.signal
         });
 
         if (!response.ok) {
@@ -305,31 +472,59 @@ async function fetchStats() {
 
         const data = await response.json();
 
-        if (!Number.isInteger(data.losses) || data.losses < 0) {
+        if (!validStats(data)) {
             throw new Error("Invalid statistics");
         }
 
         losses = data.losses;
+        lastUpdated = data.updated ?? null;
 
         updateCounter();
+        saveCache();
 
-        document.getElementById("status").textContent =
+        setStatus(
             "LAST UPDATED: " +
-            new Date(data.updated).toLocaleString();
+            formatDate(lastUpdated),
+            "success"
+        );
 
     } catch (error) {
 
-        document.getElementById("status").textContent =
-            "CONNECTION UNAVAILABLE - SHOWING LAST KNOWN COUNT";
+        if (losses === null) {
+
+            setStatus(
+                "CONNECTION UNAVAILABLE - WAITING TO RETRY",
+                "error"
+            );
+
+        } else {
+
+            setStatus(
+                "OFFLINE - SHOWING LAST KNOWN COUNT | " +
+                formatDate(lastUpdated),
+                "error"
+            );
+
+        }
+
+        console.warn("Statistics request failed:", error);
+
+    } finally {
+
+        clearTimeout(timeout);
+        fetching = false;
 
     }
 
 }
 
-updateCounter();
+
+// START WEBSITE
+
+loadCache();
 fetchStats();
 
-setInterval(fetchStats, 300000);
+setInterval(fetchStats, refreshInterval);
 
 </script>
 
