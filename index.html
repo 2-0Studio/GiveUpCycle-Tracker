@@ -20,11 +20,178 @@ body {
     min-height: 100vh;
     display: grid;
     place-items: center;
-    padding: 30px 15px;
+    padding: 85px 15px 30px;
     background: #100707;
     color: white;
     font-family: 'Press Start 2P', monospace;
 }
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* TOP NAVIGATION */
+
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: #160909;
+    border-bottom: 2px solid #762525;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    z-index: 100;
+}
+
+.brand {
+    color: #ff4141;
+    font-size: 11px;
+    line-height: 1.8;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.menu-button {
+    width: 44px;
+    height: 44px;
+    background: #301414;
+    border: 1px solid #762525;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.menu-button span {
+    display: block;
+    width: 22px;
+    height: 3px;
+    background: #ff4141;
+    border-radius: 2px;
+}
+
+/* SLIDE-OUT NAVIGATION */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 200;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(320px, 88vw);
+    height: 100%;
+    height: 100dvh;
+    background: #1c0c0c;
+    border-left: 2px solid #762525;
+    box-shadow: -10px 0 40px #00000080;
+    padding: 25px 15px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
+    z-index: 300;
+}
+
+.sidebar.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 20px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #762525;
+}
+
+.sidebar-title {
+    color: #ff4141;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.close-button {
+    background: #301414;
+    color: #ff4141;
+    border: 1px solid #762525;
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 48px;
+    margin: 5px 0;
+    padding: 14px 10px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: #e5aaaa;
+    font-size: 9px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #401818;
+    border-color: #762525;
+    color: #ff6666;
+}
+
+.nav-icon {
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+.sidebar-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #762525;
+    color: #ba9999;
+    font-size: 8px;
+    line-height: 2.5;
+    text-align: center;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* MAIN CONTAINER */
 
 .container {
     width: 100%;
@@ -146,6 +313,8 @@ a:hover {
     color: #ff7777;
 }
 
+/* SOUNDTRACK */
+
 .music-section {
     border-top: 1px solid #662222;
     margin-top: 30px;
@@ -173,6 +342,63 @@ a:hover {
     border-radius: 12px;
 }
 
+/* TEMPORARY CONTENT PAGES */
+
+.content-page {
+    padding: 35px 0;
+    min-height: 330px;
+}
+
+.page-icon {
+    font-size: 48px;
+    margin-bottom: 30px;
+}
+
+.page-title {
+    color: #ff4141;
+    font-size: clamp(14px, 4vw, 22px);
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.page-status {
+    color: #eab308;
+    font-size: 10px;
+    line-height: 2;
+    margin: 30px 0 20px;
+}
+
+.page-description {
+    color: #ba9999;
+    font-size: 10px;
+    line-height: 2.5;
+}
+
+.home-button {
+    background: #381919;
+    color: #ff7777;
+    border: 1px solid #762525;
+    border-radius: 5px;
+    padding: 16px;
+    margin-top: 30px;
+    font-size: 9px;
+    line-height: 2;
+}
+
+.home-button:hover {
+    background: #762525;
+    color: white;
+}
+
+.version-label {
+    color: #886666;
+    font-size: 8px;
+    line-height: 2;
+    margin-top: 25px;
+}
+
+/* ANIMATIONS */
+
 @keyframes stripes {
     from {
         background-position: 0 0;
@@ -193,7 +419,9 @@ a:hover {
 
 @media (prefers-reduced-motion: reduce) {
     .counter,
-    .progress-fill {
+    .progress-fill,
+    .sidebar,
+    .overlay {
         animation: none;
         transition: none;
     }
@@ -204,96 +432,268 @@ a:hover {
 
 <body>
 
-<div class="container">
+<!-- TOP NAVIGATION -->
+
+<header class="topbar" id="topbar">
+
+    <button class="brand" onclick="showPage('home')">
+        2-0STUDIO
+    </button>
+
+    <button
+        class="menu-button"
+        id="menuButton"
+        aria-label="Open navigation"
+        aria-controls="sidebar"
+        aria-expanded="false"
+        onclick="openMenu()">
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+</header>
+
+<!-- DARK BACKGROUND OVERLAY -->
+
+<div
+    class="overlay"
+    id="overlay"
+    onclick="closeMenu()">
+</div>
+
+<!-- NAVIGATION SIDEBAR -->
+
+<aside
+    class="sidebar"
+    id="sidebar"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="navigationTitle"
+    inert>
+
+    <div class="sidebar-header">
+
+        <div class="sidebar-title" id="navigationTitle">
+            NAVIGATION
+        </div>
+
+        <button
+            class="close-button"
+            id="closeButton"
+            aria-label="Close navigation"
+            onclick="closeMenu()">
+            &times;
+        </button>
+
+    </div>
+
+    <nav aria-label="Website sections">
+
+        <button class="nav-link active"
+                data-page="home"
+                aria-current="page"
+                onclick="showPage('home')">
+            <span class="nav-icon">🏠</span>
+            HOME
+        </button>
+
+        <button class="nav-link"
+                data-page="about"
+                onclick="showPage('about')">
+            <span class="nav-icon">👤</span>
+            ABOUT ME
+        </button>
+
+        <button class="nav-link"
+                data-page="rules"
+                onclick="showPage('rules')">
+            <span class="nav-icon">📜</span>
+            OFFICIAL RULES
+        </button>
+
+        <button class="nav-link"
+                data-page="qa"
+                onclick="showPage('qa')">
+            <span class="nav-icon">❓</span>
+            Q&amp;A
+        </button>
+
+        <button class="nav-link"
+                data-page="decks"
+                onclick="showPage('decks')">
+            <span class="nav-icon">🃏</span>
+            DECK EVOLUTION
+        </button>
+
+        <button class="nav-link"
+                data-page="history"
+                onclick="showPage('history')">
+            <span class="nav-icon">📅</span>
+            HISTORY &amp; MILESTONES
+        </button>
+
+        <button class="nav-link"
+                data-page="hall"
+                onclick="showPage('hall')">
+            <span class="nav-icon">🏆</span>
+            HALL OF FAME
+        </button>
+
+        <button class="nav-link"
+                data-page="community"
+                onclick="showPage('community')">
+            <span class="nav-icon">👥</span>
+            COMMUNITY CORNER
+        </button>
+
+        <button class="nav-link"
+                data-page="changelog"
+                onclick="showPage('changelog')">
+            <span class="nav-icon">🛠️</span>
+            CHANGELOG
+        </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        2-0STUDIO
+        <br>
+        GIVEUPCYCLE V3.0.2
+        <br>
+        DEVELOPMENT BUILD
+    </div>
+
+</aside>
+
+<!-- MAIN WEBSITE -->
+
+<main class="container" id="mainContainer">
 
     <div class="dev-banner">
         V3 DEVELOPMENT LAB - TEST BUILD
     </div>
 
-    <h1>2.0GiveUpCycle</h1>
+    <!-- HOME PAGE -->
 
-    <div class="subtitle">
-        THE ROAD TO 20K
-    </div>
+    <section id="homePage">
 
-    <div class="counter" id="losses">
-        --,---
-    </div>
+        <h1>2.0GiveUpCycle</h1>
 
-    <div class="label">
-        TOTAL LOSSES
-    </div>
-
-    <div class="progress">
-        <div class="progress-fill" id="bar"></div>
-    </div>
-
-    <div class="progress-info">
-        <span id="percentage">--.--%</span>
-        <span>20,000 GOAL</span>
-    </div>
-
-    <div class="remaining" id="remaining">
-        -,---
-    </div>
-
-    <div class="label">
-        LOSSES REMAINING
-    </div>
-
-    <div class="footer">
-
-        PLAYER TAG: #JPQL2UUPR
-
-        <br><br>
-
-        <a href="https://royaleapi.com/player/JPQL2UUPR"
-           target="_blank"
-           rel="noopener noreferrer">
-            VIEW ROYALEAPI PROFILE
-        </a>
-
-        <div id="status" role="status">
-            CONNECTING TO LIVE STATISTICS...
+        <div class="subtitle">
+            THE ROAD TO 20K
         </div>
 
-        <br>
-
-        AUTO REFRESH: 5 MINUTES
-
-    </div>
-
-    <div class="music-section">
-
-        <div class="music-title">
-            &#9835; SOUNDTRACK &#9835;
+        <div class="counter" id="losses">
+            --,---
         </div>
 
-        <div class="music-description">
-            PRESS PLAY TO LISTEN
+        <div class="label">
+            TOTAL LOSSES
         </div>
 
-        <iframe
-            class="spotify-player"
-            title="GiveUpCycle Soundtrack"
-            src="https://open.spotify.com/embed/track/4Th8U7pLOfHBy9JoA0gYXT?utm_source=generator&theme=0"
-            allowfullscreen
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-        </iframe>
+        <div class="progress">
+            <div class="progress-fill" id="bar"></div>
+        </div>
 
+        <div class="progress-info">
+            <span id="percentage">--.--%</span>
+            <span>20,000 GOAL</span>
+        </div>
+
+        <div class="remaining" id="remaining">
+            -,---
+        </div>
+
+        <div class="label">
+            LOSSES REMAINING
+        </div>
+
+        <div class="footer">
+
+            PLAYER TAG: #JPQL2UUPR
+
+            <br><br>
+
+            <a href="https://royaleapi.com/player/JPQL2UUPR"
+               target="_blank"
+               rel="noopener noreferrer">
+                VIEW ROYALEAPI PROFILE
+            </a>
+
+            <div id="status" role="status">
+                CONNECTING TO LIVE STATISTICS...
+            </div>
+
+            <br>
+
+            AUTO REFRESH: 5 MINUTES
+
+        </div>
+
+        <div class="music-section">
+
+            <div class="music-title">
+                &#9835; SOUNDTRACK &#9835;
+            </div>
+
+            <div class="music-description">
+                PRESS PLAY TO LISTEN
+            </div>
+
+            <iframe
+                class="spotify-player"
+                title="GiveUpCycle Soundtrack"
+                src="https://open.spotify.com/embed/track/4Th8U7pLOfHBy9JoA0gYXT?utm_source=generator&theme=0"
+                allowfullscreen
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy">
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <!-- FUTURE CONTENT PAGES -->
+
+    <section
+        class="content-page"
+        id="contentPage"
+        aria-labelledby="pageTitle"
+        hidden>
+
+        <div class="page-icon" id="pageIcon"></div>
+
+        <h2 class="page-title" id="pageTitle" tabindex="-1"></h2>
+
+        <div class="page-status">
+            UNDER DEVELOPMENT
+        </div>
+
+        <div class="page-description" id="pageDescription"></div>
+
+        <button
+            class="home-button"
+            onclick="showPage('home')">
+            RETURN HOME
+        </button>
+
+    </section>
+
+    <div class="version-label">
+        GIVEUPCYCLE V3.0.2
     </div>
 
-</div>
+</main>
 
 <script>
 
 // WEBSITE CONFIGURATION
 
 const goal = 20000;
-
 const refreshInterval = 300000;
-
 const cacheKey = "giveupcycle-v3-stats";
 
 const apiURL =
@@ -302,6 +702,226 @@ const apiURL =
 let losses = null;
 let lastUpdated = null;
 let fetching = false;
+
+
+// NAVIGATION PAGE INFORMATION
+
+const pages = {
+
+    about: {
+        title: "ABOUT ME",
+        icon: "👤",
+        description:
+            "Learn about 2.0GiveUpCycle and the story behind the project."
+    },
+
+    rules: {
+        title: "OFFICIAL RULES",
+        icon: "📜",
+        description:
+            "The official rules and guidelines of the GiveUpCycle challenge."
+    },
+
+    qa: {
+        title: "Q&A",
+        icon: "❓",
+        description:
+            "Frequently asked questions about GiveUpCycle."
+    },
+
+    decks: {
+        title: "DECK EVOLUTION",
+        icon: "🃏",
+        description:
+            "Explore the history and evolution of GiveUpCycle decks."
+    },
+
+    history: {
+        title: "HISTORY & MILESTONES",
+        icon: "📅",
+        description:
+            "Discover important milestones throughout the GiveUpCycle journey."
+    },
+
+    hall: {
+        title: "HALL OF FAME",
+        icon: "🏆",
+        description:
+            "Celebrating the players who managed to make GiveUpCycle win."
+    },
+
+    community: {
+        title: "COMMUNITY CORNER",
+        icon: "👥",
+        description:
+            "The communities and players behind the GiveUpCycle project."
+    },
+
+    changelog: {
+        title: "CHANGELOG",
+        icon: "🛠️",
+        description:
+            "Follow the development and evolution of the GiveUpCycle website."
+    }
+
+};
+
+
+// OPEN NAVIGATION
+
+function openMenu() {
+
+    document.getElementById("sidebar").inert = false;
+
+    document.getElementById("sidebar")
+        .classList.add("active");
+
+    document.getElementById("overlay")
+        .classList.add("active");
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded", "true");
+
+    document.body.classList.add("menu-open");
+
+    document.getElementById("mainContainer").inert = true;
+    document.getElementById("topbar").inert = true;
+
+    document.getElementById("closeButton").focus();
+
+}
+
+
+// CLOSE NAVIGATION
+
+function closeMenu(restoreFocus = true) {
+
+    document.getElementById("sidebar")
+        .classList.remove("active");
+
+    document.getElementById("overlay")
+        .classList.remove("active");
+
+    document.getElementById("sidebar").inert = true;
+
+    document.getElementById("menuButton")
+        .setAttribute("aria-expanded", "false");
+
+    document.body.classList.remove("menu-open");
+
+    document.getElementById("mainContainer").inert = false;
+    document.getElementById("topbar").inert = false;
+
+    if (restoreFocus) {
+        document.getElementById("menuButton").focus();
+    }
+
+}
+
+
+// SWITCH BETWEEN PAGES
+
+function showPage(page) {
+
+    if (page !== "home" && !Object.hasOwn(pages, page)) {
+        page = "home";
+    }
+
+    const homePage =
+        document.getElementById("homePage");
+
+    const contentPage =
+        document.getElementById("contentPage");
+
+    if (page === "home") {
+
+        homePage.hidden = false;
+        contentPage.hidden = true;
+
+        document.title =
+            "GiveUpCycle | Road to 20K";
+
+    } else {
+
+        homePage.hidden = true;
+        contentPage.hidden = false;
+
+        const info = pages[page];
+
+        document.getElementById("pageTitle")
+            .textContent = info.title;
+
+        document.getElementById("pageIcon")
+            .textContent = info.icon;
+
+        document.getElementById("pageDescription")
+            .textContent = info.description;
+
+        document.title =
+            "GiveUpCycle | " + info.title;
+
+    }
+
+    document.querySelectorAll(".nav-link")
+        .forEach(link => {
+
+            const selected = link.dataset.page === page;
+
+            link.classList.toggle("active", selected);
+
+            if (selected) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+
+        });
+
+    closeMenu(false);
+
+    window.scrollTo(0, 0);
+
+    if (page === "home") {
+        document.getElementById("menuButton").focus();
+    } else {
+        document.getElementById("pageTitle").focus();
+    }
+
+}
+
+
+// KEYBOARD NAVIGATION
+
+document.addEventListener("keydown", event => {
+
+    const sidebar = document.getElementById("sidebar");
+
+    if (!sidebar.classList.contains("active")) {
+        return;
+    }
+
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+
+    if (event.key === "Tab") {
+
+        const buttons = sidebar.querySelectorAll("button");
+
+        const first = buttons[0];
+        const last = buttons[buttons.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+
+    }
+
+});
 
 
 // VALIDATE STATISTICS
