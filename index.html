@@ -31,6 +31,11 @@ button {
     cursor: pointer;
 }
 
+button:focus-visible {
+    outline: 2px solid #ff7777;
+    outline-offset: 3px;
+}
+
 [hidden] {
     display: none !important;
 }
@@ -72,6 +77,12 @@ button {
     align-items: center;
     justify-content: center;
     gap: 5px;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.menu-button:hover {
+    background: #401818;
+    box-shadow: 0 0 12px #ff414140;
 }
 
 .menu-button span {
@@ -90,7 +101,7 @@ button {
     background: rgba(0,0,0,0.75);
     opacity: 0;
     visibility: hidden;
-    transition: opacity 0.3s, visibility 0.3s;
+    transition: opacity 0.35s, visibility 0.35s;
     z-index: 200;
 }
 
@@ -111,9 +122,12 @@ button {
     box-shadow: -10px 0 40px #00000080;
     padding: 25px 15px;
     overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateX(100%);
     visibility: hidden;
-    transition: transform 0.3s ease, visibility 0.3s;
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.35s;
     z-index: 300;
 }
 
@@ -146,16 +160,25 @@ button {
     width: 40px;
     height: 40px;
     font-size: 18px;
+    flex-shrink: 0;
+    transition: background 0.2s;
 }
 
+.close-button:hover {
+    background: #401818;
+}
+
+/* PIXEL NAVIGATION */
+
 .nav-link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 12px;
     width: 100%;
-    min-height: 48px;
-    margin: 5px 0;
-    padding: 14px 10px;
+    min-height: 52px;
+    margin: 6px 0;
+    padding: 14px 28px 14px 12px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 5px;
@@ -163,18 +186,59 @@ button {
     font-size: 9px;
     line-height: 1.8;
     text-align: left;
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        color 0.2s,
+        box-shadow 0.2s;
 }
 
-.nav-link:hover,
+.nav-link:hover {
+    background: #301414;
+    border-color: #762525;
+    color: #ff7777;
+}
+
 .nav-link.active {
     background: #401818;
-    border-color: #762525;
-    color: #ff6666;
+    border-color: #ff4141;
+    color: #ff7777;
+    box-shadow:
+        0 0 10px #ff414125,
+        inset 0 0 12px #ff414110;
+}
+
+.nav-link.active::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #ff4141;
+    border-right: 2px solid #ff4141;
+    transform: translateY(-50%) rotate(45deg);
 }
 
 .nav-icon {
-    font-size: 17px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    color: #ff4141;
+}
+
+.nav-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.nav-link.active .nav-icon {
+    color: #ff7777;
+    filter: drop-shadow(0 0 4px #ff4141);
 }
 
 .sidebar-footer {
@@ -350,8 +414,17 @@ a:hover {
 }
 
 .page-icon {
-    font-size: 48px;
-    margin-bottom: 30px;
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 30px;
+    color: #ff4141;
+    filter: drop-shadow(0 0 8px #ff414150);
+}
+
+.page-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 .page-title {
@@ -421,7 +494,10 @@ a:hover {
     .counter,
     .progress-fill,
     .sidebar,
-    .overlay {
+    .overlay,
+    .nav-link,
+    .menu-button,
+    .close-button {
         animation: none;
         transition: none;
     }
@@ -496,63 +572,63 @@ a:hover {
                 data-page="home"
                 aria-current="page"
                 onclick="showPage('home')">
-            <span class="nav-icon">🏠</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             HOME
         </button>
 
         <button class="nav-link"
                 data-page="about"
                 onclick="showPage('about')">
-            <span class="nav-icon">👤</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             ABOUT ME
         </button>
 
         <button class="nav-link"
                 data-page="rules"
                 onclick="showPage('rules')">
-            <span class="nav-icon">📜</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             OFFICIAL RULES
         </button>
 
         <button class="nav-link"
                 data-page="qa"
                 onclick="showPage('qa')">
-            <span class="nav-icon">❓</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             Q&amp;A
         </button>
 
         <button class="nav-link"
                 data-page="decks"
                 onclick="showPage('decks')">
-            <span class="nav-icon">🃏</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             DECK EVOLUTION
         </button>
 
         <button class="nav-link"
                 data-page="history"
                 onclick="showPage('history')">
-            <span class="nav-icon">📅</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             HISTORY &amp; MILESTONES
         </button>
 
         <button class="nav-link"
                 data-page="hall"
                 onclick="showPage('hall')">
-            <span class="nav-icon">🏆</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             HALL OF FAME
         </button>
 
         <button class="nav-link"
                 data-page="community"
                 onclick="showPage('community')">
-            <span class="nav-icon">👥</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             COMMUNITY CORNER
         </button>
 
         <button class="nav-link"
                 data-page="changelog"
                 onclick="showPage('changelog')">
-            <span class="nav-icon">🛠️</span>
+            <span class="nav-icon" aria-hidden="true"></span>
             CHANGELOG
         </button>
 
@@ -561,7 +637,7 @@ a:hover {
     <div class="sidebar-footer">
         2-0STUDIO
         <br>
-        GIVEUPCYCLE V3.0.2
+        GIVEUPCYCLE V3.0.3
         <br>
         DEVELOPMENT BUILD
     </div>
@@ -664,15 +740,20 @@ a:hover {
         aria-labelledby="pageTitle"
         hidden>
 
-        <div class="page-icon" id="pageIcon"></div>
+        <div class="page-icon"
+             id="pageIcon"
+             aria-hidden="true"></div>
 
-        <h2 class="page-title" id="pageTitle" tabindex="-1"></h2>
+        <h2 class="page-title"
+            id="pageTitle"
+            tabindex="-1"></h2>
 
         <div class="page-status">
             UNDER DEVELOPMENT
         </div>
 
-        <div class="page-description" id="pageDescription"></div>
+        <div class="page-description"
+             id="pageDescription"></div>
 
         <button
             class="home-button"
@@ -683,7 +764,7 @@ a:hover {
     </section>
 
     <div class="version-label">
-        GIVEUPCYCLE V3.0.2
+        GIVEUPCYCLE V3.0.3
     </div>
 
 </main>
@@ -704,62 +785,145 @@ let lastUpdated = null;
 let fetching = false;
 
 
+// CUSTOM PIXEL ICON LIBRARY
+// Temporary 16x16 icons.
+// These can be replaced with original artwork later.
+
+const pixelIcons = {
+
+    home:
+        "M2 7H4V5H6V3H8V5H10V7H12V13H8V9H6V13H2Z",
+
+    about:
+        "M5 1H9V2H10V6H9V7H5V6H4V2H5ZM4 9H10V10H12V14H2V10H4Z",
+
+    rules:
+        "M3 1H12V13H3ZM5 3V5H10V3ZM5 6V8H10V6ZM5 9V11H8V9Z",
+
+    qa:
+        "M3 2H11V3H12V7H10V8H8V10H6V7H8V6H10V4H5V6H2V3H3ZM6 12H8V14H6Z",
+
+    decks:
+        "M1 4H3V13H10V15H1ZM5 1H13V12H5ZM7 4V6H11V4ZM7 8V10H11V8Z",
+
+    history:
+        "M2 3H4V1H6V3H9V1H11V3H13V14H2ZM4 6V12H11V6ZM5 7H7V9H5ZM8 9H10V11H8Z",
+
+    hall:
+        "M1 2H13V6H11V8H9V11H11V14H3V11H5V8H3V6H1ZM3 4V6H5V4ZM9 4V6H11V4Z",
+
+    community:
+        "M2 2H6V6H2ZM8 2H12V6H8ZM1 8H6V13H0V9H1ZM8 8H13V9H14V13H8Z",
+
+    changelog:
+        "M2 1H12V14H2ZM4 3V5H10V3ZM4 7V9H10V7ZM4 11V12H8V11Z"
+
+};
+
+
+// CREATE PIXEL ICON
+
+function createPixelIcon(name) {
+
+    const path = Object.hasOwn(pixelIcons, name)
+        ? pixelIcons[name]
+        : pixelIcons.home;
+
+    const namespace = "http://www.w3.org/2000/svg";
+
+    const svg = document.createElementNS(
+        namespace,
+        "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.setAttribute("shape-rendering", "crispEdges");
+
+    const shape = document.createElementNS(
+        namespace,
+        "path"
+    );
+
+    shape.setAttribute("d", path);
+    shape.setAttribute("fill", "currentColor");
+    shape.setAttribute("fill-rule", "evenodd");
+
+    svg.appendChild(shape);
+
+    return svg;
+
+}
+
+
+// LOAD NAVIGATION ICONS
+
+function loadNavigationIcons() {
+
+    document.querySelectorAll(".nav-link")
+        .forEach(link => {
+
+            const iconContainer =
+                link.querySelector(".nav-icon");
+
+            iconContainer.replaceChildren(
+                createPixelIcon(link.dataset.page)
+            );
+
+        });
+
+}
+
+
 // NAVIGATION PAGE INFORMATION
 
 const pages = {
 
     about: {
         title: "ABOUT ME",
-        icon: "👤",
         description:
             "Learn about 2.0GiveUpCycle and the story behind the project."
     },
 
     rules: {
         title: "OFFICIAL RULES",
-        icon: "📜",
         description:
             "The official rules and guidelines of the GiveUpCycle challenge."
     },
 
     qa: {
         title: "Q&A",
-        icon: "❓",
         description:
             "Frequently asked questions about GiveUpCycle."
     },
 
     decks: {
         title: "DECK EVOLUTION",
-        icon: "🃏",
         description:
             "Explore the history and evolution of GiveUpCycle decks."
     },
 
     history: {
         title: "HISTORY & MILESTONES",
-        icon: "📅",
         description:
             "Discover important milestones throughout the GiveUpCycle journey."
     },
 
     hall: {
         title: "HALL OF FAME",
-        icon: "🏆",
         description:
             "Celebrating the players who managed to make GiveUpCycle win."
     },
 
     community: {
         title: "COMMUNITY CORNER",
-        icon: "👥",
         description:
             "The communities and players behind the GiveUpCycle project."
     },
 
     changelog: {
         title: "CHANGELOG",
-        icon: "🛠️",
         description:
             "Follow the development and evolution of the GiveUpCycle website."
     }
@@ -852,7 +1016,7 @@ function showPage(page) {
             .textContent = info.title;
 
         document.getElementById("pageIcon")
-            .textContent = info.icon;
+            .replaceChildren(createPixelIcon(page));
 
         document.getElementById("pageDescription")
             .textContent = info.description;
@@ -1141,6 +1305,7 @@ async function fetchStats() {
 
 // START WEBSITE
 
+loadNavigationIcons();
 loadCache();
 fetchStats();
 
